@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build engine and run unit tests
+        run: |
+          make test
+          make all
+
+      - name: Verify headless preview renderer
+        run: |
+          ./chronodrift --preview /tmp/cd_preview
+          test -f /tmp/cd_preview/gameplay.ppm
+          test -f /tmp/cd_preview/echo_puzzle.ppm
+          test -f /tmp/cd_preview/rewind_timeline.ppm

@@ -1,0 +1,29 @@
+# Build artifacts
+build/
+bin/
+*.o
+*.a
+*.so
+*.dylib
+*.out
+*.exe
+chronodrift
+chronodrift_test
+
+# Temp / preview intermediates
+*.ppm
+*.tmp
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local caches
+__pycache__/
+*.pyc
+node_modules/

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONODRIFT — C99 Time-Rewind Tactical Arena</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>CHRONODRIFT</h1>
+        <span class="badge">C99 ENGINE</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><label>SECTOR</label><span id="hud-level">01</span></div>
+        <div class="stat"><label>SCORE</label><span id="hud-score">0</span></div>
+        <div class="stat"><label>TIME</label><span id="hud-time">0.0s</span></div>
+        <div class="stat"><label>CORES</label><span id="hud-cores">0</span></div>
+        <div class="stat"><label>ECHOES</label><span id="hud-echoes">0</span></div>
+        <div class="hp" id="hud-hp"></div>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game" width="1152" height="720"></canvas>
+      <div class="overlay hidden" id="overlay">
+        <div class="modal">
+          <h2 id="ov-title">SECTOR CLEARED</h2>
+          <p id="ov-sub">Time bonus applied.</p>
+          <div class="modal-actions">
+            <button id="btn-retry" class="btn secondary">Retry Sector</button>
+            <button id="btn-next" class="btn primary">Next Sector</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <div class="timeline-wrap">
+        <span class="tl-label">CHRONOBUFFER</span>
+        <div class="tl-track">
+          <div class="tl-fill" id="tl-fill"></div>
+        </div>
+        <span class="tl-count" id="tl-count">0/600</span>
+      </div>
+      <div class="controls">
+        <div class="sector-btns" id="sector-btns"></div>
+        <button class="btn small" id="btn-echo" title="Spawn Echo Clone (E)">[E] Echo</button>
+        <button class="btn small" id="btn-rewind" title="Hold to Rewind (R)">[R] Rewind</button>
+        <button class="btn small" id="btn-reset" title="Reset Sector">Reset</button>
+      </div>
+    </footer>
+    <p class="hint" id="hud-hint">Move with WASD / Arrows • Space Dash • E Spawn Echo • Hold R Rewind</p>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
