@@ -19,6 +19,7 @@ jobs:
 
       - name: Verify headless preview renderer
         run: |
+          mkdir -p /tmp/cd_preview
           ./chronodrift --preview /tmp/cd_preview
           test -f /tmp/cd_preview/gameplay.ppm
           test -f /tmp/cd_preview/echo_puzzle.ppm
